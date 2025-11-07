@@ -1,0 +1,31 @@
+run_name: unet2d_run
+output_dir: outputs/unet2d_run
+seed: 1337
+
+data:
+  root: ./data/Task01_BrainTumour
+  splits: ./splits/split_0.json
+
+train:
+  epochs: 120
+  batch_size: 8
+  num_workers: 4
+  amp: true
+  optimizer: adamw
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler:
+    warmup_epochs: 5
+  early_stopping:
+    patience: 20
+
+model:
+  in_channels: 4
+  base_channels: 32
+  depth: 4
+  out_classes: 4
+  dropout: 0.1
+
+loss:
+  dice_weight: 1.0
+  ce_weight: 1.0

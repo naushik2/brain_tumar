@@ -1,0 +1,36 @@
+run_name: medsam_lora_run
+output_dir: outputs/medsam_lora_run
+seed: 2025
+
+data:
+  root: ./data/Task01_BrainTumour
+  splits: ./splits/split_0.json
+  modality_idx: 2   # 0: FLAIR, 1: T1, 2: T1ce (default), 3: T2
+  image_size: 1024  # SAM default
+
+train:
+  epochs: 80
+  batch_size: 4
+  num_workers: 4
+  amp: true
+  optimizer: adamw
+  lr: 5.0e-5
+  weight_decay: 5.0e-5
+  scheduler:
+    warmup_epochs: 3
+  early_stopping:
+    patience: 15
+
+sam:
+  ckpt_path: null      # provide via CLI or here
+  arch: vit_b
+
+lora:
+  rank: 8
+  alpha: 16
+  # Match many SAM linear names robustly (qkv and proj layers in attention + MLP projections)
+  target_modules: ["attn", "q_proj", "k_proj", "v_proj", "out_proj", "qkv"]
+
+loss:
+  bce_weight: 1.0
+  dice_weight: 1.0

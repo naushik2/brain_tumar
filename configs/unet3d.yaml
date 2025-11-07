@@ -1,0 +1,33 @@
+run_name: unet3d_run
+output_dir: outputs/unet3d_run
+seed: 1337
+
+data:
+  root: ./data/Task01_BrainTumour
+  splits: ./splits/split_0.json
+  patch_size: [128, 128, 128]
+  patch_overlap: [32, 32, 32]
+
+train:
+  epochs: 200
+  batch_size: 2
+  num_workers: 4
+  amp: true
+  optimizer: adamw
+  lr: 2.0e-4
+  weight_decay: 1.0e-4
+  scheduler:
+    warmup_epochs: 10
+  early_stopping:
+    patience: 30
+
+model:
+  in_channels: 4
+  base_channels: 24
+  depth: 4
+  out_classes: 4
+  dropout: 0.1
+
+loss:
+  dice_weight: 1.0
+  ce_weight: 1.0
